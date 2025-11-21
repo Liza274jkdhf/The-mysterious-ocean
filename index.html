@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="Васильева" content="Васильева Елизавета">
+    <title>Таинственный океан</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(180deg, #000428, #004e92, #0077be);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .ocean-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: floatUp 15s infinite ease-in;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-100px) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .fish {
+            position: absolute;
+            font-size: 2rem;
+            animation: swim 20s infinite linear;
+        }
+
+        @keyframes swim {
+            0% {
+                transform: translateX(-100px) scaleX(1);
+            }
+            49% {
+                transform: translateX(calc(100vw + 100px)) scaleX(1);
+            }
+            50% {
+                transform: translateX(calc(100vw + 100px)) scaleX(-1);
+            }
+            99% {
+                transform: translateX(-100px) scaleX(-1);
+            }
+            100% {
+                transform: translateX(-100px) scaleX(1);
+            }
+        }
+
+        header {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(0, 30, 60, 0.7);
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 10;
+            border-bottom: 2px solid rgba(0, 200, 255, 0.3);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #00b4db, #0083b0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(0, 180, 219, 0.5);
+            animation: titleGlow 3s infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            0% { text-shadow: 0 0 10px rgba(0, 180, 219, 0.5); }
+            100% { text-shadow: 0 0 30px rgba(0, 180, 219, 0.8); }
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(0, 200, 255, 0.3);
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            position: relative;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(90deg, #00b4db, #0083b0);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+            box-shadow: 0 5px 15px rgba(0, 131, 176, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 131, 176, 0.6);
+            animation: none;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 3rem 0 2rem;
+            font-size: 2.5rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #00b4db, #0083b0);
+            margin: 0.5rem auto;
+            border-radius: 2px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeIn 1s ease-out;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            height: 200px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid rgba(0, 200, 255, 0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.7));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        .gallery-item .caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            z-index: 1;
+        }
+
+        .gallery-item:hover .caption {
+            transform: translateY(0);
+        }
+
+        .sea-creature-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 300px;
+            margin: 3rem 0;
+            position: relative;
+        }
+
+        .jellyfish {
+            width: 120px;
+            height: 180px;
+            position: relative;
+            animation: jellyfishFloat 6s infinite ease-in-out;
+        }
+
+        .jellyfish-body {
+            width: 120px;
+            height: 80px;
+            background: radial-gradient(ellipse at center, rgba(255,100,255,0.8), rgba(200,50,255,0.4));
+            border-radius: 50% 50% 40% 40%;
+            position: relative;
+            filter: blur(1px);
+        }
+
+        .jellyfish-tentacles {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+        }
+
+        .tentacle {
+            position: absolute;
+            bottom: 0;
+            width: 8px;
+            background: linear-gradient(to bottom, rgba(255,100,255,0.8), transparent);
+            border-radius: 4px;
+            animation: tentacleWave 3s infinite ease-in-out;
+        }
+
+        @keyframes jellyfishFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes tentacleWave {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(1.2); }
+        }
+
+        .testimonials {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            padding: 1rem 0;
+            scrollbar-width: thin;
+            scrollbar-color: #00b4db transparent;
+        }
+
+        .testimonial {
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 200, 255, 0.3);
+        }
+
+        .testimonial .quote {
+            font-style: italic;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .testimonial .author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(90deg, #00b4db, #0083b0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            background: rgba(0, 30, 60, 0.7);
+            backdrop-filter: blur(10px);
+            border-top: 2px solid rgba(0, 200, 255, 0.3);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 200, 255, 0.3);
+        }
+
+        .social-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .coral-reef {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            z-index: -1;
+            opacity: 0.7;
+        }
+
+        .coral {
+            position: absolute;
+            bottom: 0;
+            width: 40px;
+            background: linear-gradient(to top, #ff6b6b, #ff8e8e);
+            border-radius: 20px 20px 0 0;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            nav {
+                flex-wrap: wrap;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ocean-background" id="oceanBackground"></div>
+    <div class="coral-reef" id="coralReef"></div>
+    
+    <header>
+        <h1>Таинственный океан</h1>
+        <p>Откройте для себя удивительный подводный мир</p>
+        <nav>
+            <a href="#about">О проекте</a>
+            <a href="#features">Обитатели</a>
+            <a href="#gallery">Галерея</a>
+            <a href="#testimonials">Отзывы</a>
+            <a href="#contact">Контакты</a>
+        </nav>
+    </header>
+    
+    <div class="container">
+        <section class="hero">
+            <h2>Погрузитесь в глубины океана</h2>
+            <p>Исследуйте удивительный мир коралловых рифов, загадочных глубин и их невероятных обитателей с нашей интерактивной платформой.</p>
+            <a href="#" class="cta-button">Начать погружение</a>
+        </section>
+        
+        <h2 class="section-title" id="about">О нашем проекте</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem; line-height: 1.6;">
+            Наш проект посвящен исследованию и сохранению океанских экосистем. 
+            Мы создали виртуальную среду, которая позволяет вам погрузиться в подводный мир и узнать больше 
+            о его удивительных обитателях и хрупких экосистемах.
+        </p>
+        
+        <h2 class="section-title" id="features">Морские обитатели</h2>
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🐠</div>
+                <h3>Тропические рыбы</h3>
+                <p>Исследуйте разноцветный мир коралловых рифов и их ярких обитателей.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🐙</div>
+                <h3>Глубоководные существа</h3>
+                <p>Откройте тайны морских глубин и их необычных жителей.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🐋</div>
+                <h3>Морские гиганты</h3>
+                <p>Познакомьтесь с китами, дельфинами и другими крупными обитателями океана.</p>
+            </div>
+        </div>
+        
+        <div class="sea-creature-container">
+            <div class="jellyfish">
+                <div class="jellyfish-body"></div>
+                <div class="jellyfish-tentacles">
+                    <div class="tentacle" style="left: 10px; animation-delay: 0s;"></div>
+                    <div class="tentacle" style="left: 30px; animation-delay: 0.2s;"></div>
+                    <div class="tentacle" style="left: 50px; animation-delay: 0.4s;"></div>
+                    <div class="tentacle" style="left: 70px; animation-delay: 0.6s;"></div>
+                    <div class="tentacle" style="left: 90px; animation-delay: 0.8s;"></div>
+                    <div class="tentacle" style="left: 110px; animation-delay: 1s;"></div>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="section-title" id="gallery">Океанская галерея</h2>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="https://avatars.mds.yandex.net/i?id=06ba11d3718eb204605bedf5f071745c_l-10639796-images-thumbs&n=13" alt="Коралловый риф">
+                <div class="caption">Коралловый риф</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://cdn.culture.ru/images/08961d15-e8f1-5c1a-8fcc-d5697b86620a" alt="Морская черепаха">
+                <div class="caption">Морская черепаха</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.pinimg.com/736x/6e/9a/67/6e9a67850a9ab867c7f736b169c77509.jpg" alt="Дельфины">
+                <div class="caption">Стая дельфинов</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://avatars.mds.yandex.net/i?id=556049a81dacb717a0a758d106faa2ad_l-8497057-images-thumbs&n=13" alt="Акула">
+                <div class="caption">Большая белая акула</div>
+            </div>
+        </div>
+        
+        <h2 class="section-title" id="testimonials">Отзывы исследователей</h2>
+        <div class="testimonials">
+            <div class="testimonial">
+                <p class="quote">"Этот проект полностью изменил мое представление о подводном мире. Теперь я могу исследовать коралловые рифы, не выходя из дома!"</p>
+                <div class="author">
+                    <div class="avatar">МС</div>
+                    <div>
+                        <h4>Марина Соколова</h4>
+                        <p>Морской биолог</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial">
+                <p class="quote">"Как преподаватель биологии, я нашла этот ресурс невероятно полезным для моих студентов. Визуализации просто потрясающие!"</p>
+                <div class="author">
+                    <div class="avatar">АК</div>
+                    <div>
+                        <h4>Анна Кузнецова</h4>
+                        <p>Преподаватель биологии</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial">
+                <p class="quote">"Мои дети в восторге от виртуальных погружений к коралловым рифам. Это лучший образовательный ресурс об океане, который я видел!"</p>
+                <div class="author">
+                    <div class="avatar">ДИ</div>
+                    <div>
+                        <h4>Дмитрий Иванов</h4>
+                        <p>Отец двоих детей</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer id="contact">
+        <h3>Таинственный океан</h3>
+        <p>Исследуйте подводный мир с нами</p>
+        <div class="social-links">
+            <a href="#" class="social-link">F</a>
+            <a href="#" class="social-link">T</a>
+            <a href="#" class="social-link">I</a>
+            <a href="#" class="social-link">Y</a>
+        </div>
+        <p>&copy; 2025 Таинственный океан. </p>
+    </footer>
+
+    <script>
+        // Создание пузырьков
+        function createBubbles() {
+            const oceanBackground = document.getElementById('oceanBackground');
+            const bubbleCount = 30;
+            
+            for (let i = 0; i < bubbleCount; i++) {
+                const bubble = document.createElement('div');
+                bubble.classList.add('bubble');
+                
+                // Случайные размеры и позиции
+                const size = Math.random() * 20 + 5;
+                const posX = Math.random() * 100;
+                const delay = Math.random() * 15;
+                const duration = Math.random() * 10 + 10;
+                
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                bubble.style.left = `${posX}%`;
+                bubble.style.animationDelay = `${delay}s`;
+                bubble.style.animationDuration = `${duration}s`;
+                
+                oceanBackground.appendChild(bubble);
+            }
+        }
+        
+        // Создание рыб
+        function createFishes() {
+            const oceanBackground = document.getElementById('oceanBackground');
+            const fishCount = 5;
+            const fishEmojis = ['🐠', '🐟', '🐡', '🦈', '🐙'];
+            
+            for (let i = 0; i < fishCount; i++) {
+                const fish = document.createElement('div');
+                fish.classList.add('fish');
+                fish.textContent = fishEmojis[i];
+                
+                // Случайные позиции и анимации
+                const posY = Math.random() * 80 + 10;
+                const delay = Math.random() * 20;
+                const duration = Math.random() * 10 + 20;
+                
+                fish.style.top = `${posY}%`;
+                fish.style.animationDelay = `${delay}s`;
+                fish.style.animationDuration = `${duration}s`;
+                
+                oceanBackground.appendChild(fish);
+            }
+        }
+        
+        // Создание кораллового рифа
+        function createCoralReef() {
+            const coralReef = document.getElementById('coralReef');
+            const coralCount = 20;
+            
+            for (let i = 0; i < coralCount; i++) {
+                const coral = document.createElement('div');
+                coral.classList.add('coral');
+                
+                // Случайные размеры и позиции
+                const width = Math.random() * 30 + 10;
+                const height = Math.random() * 80 + 20;
+                const posX = Math.random() * 100;
+                const hue = Math.random() * 60 + 300; // Фиолетовые и розовые оттенки
+                
+                coral.style.width = `${width}px`;
+                coral.style.height = `${height}px`;
+                coral.style.left = `${posX}%`;
+                coral.style.background = `linear-gradient(to top, hsl(${hue}, 100%, 65%), hsl(${hue}, 100%, 75%))`;
+                
+                coralReef.appendChild(coral);
+            }
+        }
+        
+        // Анимация при скролле
+        function handleScrollAnimations() {
+            const elements = document.querySelectorAll('.feature-card, .gallery-item, .testimonial');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+        
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            createBubbles();
+            createFishes();
+            createCoralReef();
+            
+            // Начальные стили для анимации при скролле
+            const animatedElements = document.querySelectorAll('.feature-card, .gallery-item, .testimonial');
+            animatedElements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+            
+            window.addEventListener('scroll', handleScrollAnimations);
+            handleScrollAnimations(); // Вызов при загрузке для видимых элементов
+        });
+    </script>
+</body>
+</html>
